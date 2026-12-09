@@ -1,9 +1,43 @@
 import { Resend } from 'resend';
 
+// Email provider, chosen by which key is set:
+//   BREVO_API_KEY  → Brevo (free: 300/day; a single verified sender address is enough, no domain needed)
+//   RESEND_API_KEY → Resend (free, but only sends to other people once you verify a domain)
+//   neither        → development: codes are printed in the terminal instead
+// Both use HTTPS APIs. Plain SMTP would not work on Render's free tier, which blocks SMTP ports.
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
+const brevoKey = process.env.BREVO_API_KEY || '';
 const isProd = process.env.NODE_ENV === 'production';
 
+/** "PaySplit <me@example.com>" → { name: 'PaySplit', email: 'me@example.com' } */
+function parseFrom(value = '') {
+  const m = String(value).match(/^\s*"?([^"<]*?)"?\s*<([^>]+)>\s*$/);
+  return m ? { name: m[1].trim() || 'PaySplit', email: m[2].trim() } : { name: 'PaySplit', email: String(value).trim() };
+}
+
+async function sendWithBrevo({ to, subject, html }) {
+  const sender = parseFrom(process.env.EMAIL_FROM);
+  let res;
+  try {
+    res = await fetch('https://api.brevo.com/v3/smtp/email', {
+      method: 'POST',
+      headers: { 'api-key': brevoKey, 'content-type': 'application/json', accept: 'application/json' },
+      body: JSON.stringify({ sender, to: [{ email: to }], subject, htmlContent: html }),
+      signal: AbortSignal.timeout(15_000),
+    });
+  } catch (err) {
+    console.error('[email] Brevo unreachable:', err.name);
+    throw new Error('Email delivery failed');
+  }
+  if (!res.ok) {
+    const body = await res.json().catch(() => ({}));
+    console.error(`[email] Brevo send failed (HTTP ${res.status}):`, body.message || body.code || 'unknown error');
+    throw new Error('Email delivery failed');
+  }
+}
+
 export async function sendEmail({ to, subject, html }) {
+  if (brevoKey) return sendWithBrevo({ to, subject, html });
   if (!resend) {
     // No API key: log instead of sending (development only).
     console.log(`[email:dev] to=${to} subject="${subject}"`);
@@ -29,7 +63,7 @@ const layout = (title, body) => `
   </div>`;
 
 export async function sendOtpEmail(to, code, purpose) {
-  if (!resend && !isProd) console.log(`[email:dev] OTP for ${to}: ${code}`);
+  if (!resend && !brevoKey && !isProd) console.log(`[email:dev] OTP for ${to}: ${code}`);
   const isReset = purpose === 'reset';
   await sendEmail({
     to,

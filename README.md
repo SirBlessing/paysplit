@@ -4,8 +4,8 @@ PaySplit automatically splits a person's salary into savings wallets and transfe
 
 > Built for the Talent Nation Full Stack Engineer assessment. **Everything runs against provider sandboxes in test mode. No real money moves.**
 
-- **Live app:** `https://YOUR-SITE.netlify.app` &nbsp;|&nbsp; **Admin:** `https://YOUR-SITE.netlify.app/admin/login`
-- **API:** `https://YOUR-BACKEND.onrender.com` (health check: `/health`)
+- **Live app:** `https://paysplitfin.netlify.app` &nbsp;|&nbsp; **Admin:** `https://paysplitfin.netlify.app/admin/login`
+- **API:** `https://paysplit-smwv.onrender.com` (health check: `/health`)
 - **Demo video:** `ADD-LINK`
 - **Tool choices and why:** [`docs/TOOLS.md`](docs/TOOLS.md) &nbsp;|&nbsp; **Deploying:** [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)
 
