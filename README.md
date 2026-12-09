@@ -4,7 +4,7 @@ PaySplit automatically splits a person's salary into savings wallets and transfe
 
 > Built for the Talent Nation Full Stack Engineer assessment. **Everything runs against provider sandboxes in test mode. No real money moves.**
 
-- **Live app:** `https://paysplitfin.netlify.app` &nbsp;|&nbsp; **Admin:** `https://paysplitfin.netlify.app/admin/login`
+- **Live app:** [https://paysplitfin.netlify.app](https://paysplitfin.netlify.app) &nbsp;|&nbsp; **Admin:** [https://paysplitfin.netlify.app/admin/login](https://paysplitfin.netlify.app/admin/login)
 - **API:** `https://paysplit-smwv.onrender.com` (health check: `/health`)
 - **Demo video:** `ADD-LINK`
 - **Tool choices and why:** [`docs/TOOLS.md`](docs/TOOLS.md) &nbsp;|&nbsp; **Deploying:** [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)
@@ -58,7 +58,7 @@ Node + Express API (Render) ───────────► Neon PostgreSQL
    │   └── Paystack webhooks (signed)      
    ├──► Paystack  (bank list/name check, dedicated accounts, transfers)
    ├──► Dojah     (BVN/NIN + selfie match, liveness)
-   └──► Resend    (verification codes, notifications)
+   └──► Brevo     (verification codes, notifications, over its HTTPS API)
 
 Scheduler: a timer inside the API + an external pinger (cron-job.org) calling POST /api/internal/tick
 ```
@@ -94,7 +94,7 @@ ADMIN_EMAIL=you@example.com ADMIN_PASSWORD='Choose-A-Strong-1' npm run seed:admi
 
 Then sign in at `http://localhost:5173/admin/login`.
 
-**No email provider?** Leave `RESEND_API_KEY` empty: verification codes print in the backend terminal (`[email:dev]`).
+**No email provider?** Leave `BREVO_API_KEY` and `RESEND_API_KEY` empty: verification codes print in the backend terminal (`[email:dev]`).
 **No sandbox keys at all?** `npm run seed` creates a ready-to-use verified demo user (`demo@paysplit.test` / `Demo1234!`) so you can try rules, splits and history without Dojah or Paystack.
 
 ### Environment variables (backend)
@@ -106,7 +106,8 @@ Then sign in at `http://localhost:5173/admin/login`.
 | `CLIENT_URL` | yes in prod | Exact frontend origin (CORS) |
 | `NODE_ENV` | prod | `production` turns on Secure cookies and strict checks |
 | `RUN_MIGRATIONS` | prod | `true` applies the schema on boot |
-| `RESEND_API_KEY`, `EMAIL_FROM` | for email | Transactional email |
+| `BREVO_API_KEY`, `EMAIL_FROM` | for email | Transactional email via Brevo. `EMAIL_FROM` must be the sender address verified in Brevo, e.g. `PaySplit <you@gmail.com>` |
+| `RESEND_API_KEY` | optional | Alternative provider (only sends to other people after a domain is verified). Brevo wins if both are set |
 | `PAYSTACK_SECRET_KEY` | for payments | Must be an `sk_test_...` key |
 | `PAYOUTS_MODE` | optional | `simulated` settles bank payouts inside PaySplit (test keys only), for accounts that cannot send Paystack transfers |
 | `DOJAH_APP_ID`, `DOJAH_SECRET_KEY`, `DOJAH_BASE_URL` | for KYC | Dojah sandbox (`https://sandbox.dojah.io`) |
@@ -130,6 +131,15 @@ The frontend needs no variables in production: it calls `/api` and Netlify forwa
 3. **Setup checklist:** salary details, first wallet, first recipient, first rule.
 4. As the admin, open **Manage Users → Pay salary** for that employee, or use **Simulate salary** on the Split Rules page.
 5. Watch the split appear in **Transactions**, open a row for the receipt, and check the bell for notifications.
+
+## Test accounts (for reviewers)
+
+| Role | Sign in at | Email | Password |
+|---|---|---|---|
+| Employee | `/` (Login) | `ADD-EMPLOYEE-EMAIL` | `ADD-PASSWORD` |
+| Admin | `/admin/login` | `ADD-ADMIN-EMAIL` | `ADD-PASSWORD` |
+
+You can also create your own account: sign-up codes are emailed through Brevo. If a code is slow, check the spam folder. These are sandbox accounts with no real money or data.
 
 ## Project layout
 

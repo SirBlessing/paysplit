@@ -45,6 +45,16 @@ export function parseNairaToKobo(text) {
   return Number(whole) * 100 + Number(frac.padEnd(2, '0') || 0);
 }
 
+/** Keep only what a naira amount can contain: digits, commas, and one decimal point with at most 2 decimals. */
+export function cleanMoneyInput(raw) {
+  const t = String(raw).replace(/[^\d.,]/g, '');
+  const dot = t.indexOf('.');
+  if (dot === -1) return t.replace(/,/g, '').slice(0, 12); // whole naira only
+  const whole = t.slice(0, dot).replace(/,/g, '').slice(0, 12) || '0'; // ".5" becomes "0.5"
+  const frac = t.slice(dot + 1).replace(/[^\d]/g, '').slice(0, 2);
+  return `${whole}.${frac}`;
+}
+
 /** Naira amount input. `value` and `onChange` use integer kobo (null when empty or invalid). */
 export function MoneyField({ id, label, error, hint, value, onChange, placeholder = 'e.g. 30,000', disabled }) {
   const [text, setText] = useState(value ? String(value / 100) : '');
@@ -68,8 +78,9 @@ export function MoneyField({ id, label, error, hint, value, onChange, placeholde
           aria-invalid={error ? 'true' : undefined}
           aria-describedby={describedBy(id, error, hint)}
           onChange={(e) => {
-            setText(e.target.value);
-            onChange(parseNairaToKobo(e.target.value));
+            const cleaned = cleanMoneyInput(e.target.value); // letters and symbols never get into the box
+            setText(cleaned);
+            onChange(parseNairaToKobo(cleaned));
           }}
           onBlur={() => {
             const k = parseNairaToKobo(text);

@@ -131,8 +131,8 @@ export default function RuleModal({ rule, preset, baselineKobo, otherAllocatedKo
   });
 
   return (
-    <Modal onClose={onClose} titleId="rule-title">
-      <form className="fm" onSubmit={run} noValidate>
+    <Modal onClose={onClose} titleId="rule-title" wide>
+      <form className="fm fm-compact" onSubmit={run} noValidate>
         <h2 id="rule-title" className="fm-title">{editing ? 'Edit Split Rule' : 'Create Split Rule'}</h2>
         <p className="fm-sub">Configure automatic distribution of incoming funds</p>
         {error && !error.details && <p className="form-error" role="alert">{error.message}</p>}
@@ -146,8 +146,7 @@ export default function RuleModal({ rule, preset, baselineKobo, otherAllocatedKo
           otherAllocatedKobo={otherAllocatedKobo}
           onNeedDestination={(t) => { onClose(); navigate(t === 'wallet' ? '/destinations?create=1' : '/destinations?tab=beneficiary'); }}
         />
-        <div className="fm-actions">
-          <button type="button" className="btn btn-outline" onClick={onClose}>Cancel</button>
+        <div className="fm-actions fm-actions-single">
           <button type="submit" className="btn btn-primary" disabled={busy}>{busy ? <span className="spinner" aria-label="Saving" /> : editing ? 'Save Rule' : 'Activate Split Rule'}</button>
         </div>
       </form>

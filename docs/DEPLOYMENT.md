@@ -15,10 +15,13 @@ Allow about an hour the first time.
 2. For production, use a **separate project or branch** from your local development database.
 3. You do not need to run SQL by hand: the backend applies `db/schema.sql` on boot when `RUN_MIGRATIONS=true`.
 
-## 2. Email (Resend)
+## 2. Email (Brevo)
 
-1. Create an API key. Set `EMAIL_FROM` to `PaySplit <onboarding@resend.dev>`.
-2. Note: with `onboarding@resend.dev`, Resend only delivers to the email you signed up to Resend with. To email anyone, verify your own domain in Resend and use a sender on it.
+1. Create a free account at brevo.com (300 emails a day, no card).
+2. **SMTP & API → API Keys:** generate a key. This is `BREVO_API_KEY`.
+3. **Senders:** add a sender address you can open (for example your Gmail) and click the link Brevo emails you to verify it. `EMAIL_FROM` must be exactly that address, e.g. `PaySplit <you@gmail.com>`.
+4. Brevo may review a new account before it sends. Mail from a free-mail sender can land in spam, so tell testers to check there.
+5. Use Brevo's HTTPS API (this app does), not SMTP: Render's free tier blocks SMTP ports. Resend is also supported (`RESEND_API_KEY`), but it only sends to others after a domain is verified.
 
 ## 3. Paystack (test mode)
 
@@ -53,7 +56,7 @@ Allow about an hour the first time.
    | `CRON_SECRET` | another random string (you will give this to the pinger) |
    | `CLIENT_URL` | your Netlify URL, exactly, no trailing slash (step 7) |
    | `RUN_MIGRATIONS` | `true` |
-   | `RESEND_API_KEY`, `EMAIL_FROM` | from step 2 |
+   | `BREVO_API_KEY`, `EMAIL_FROM` | from step 2 (the sender must match the one verified in Brevo) |
    | `PAYSTACK_SECRET_KEY` | `sk_test_...` |
    | `PAYOUTS_MODE` | `simulated` (only if transfers are blocked) |
    | `DOJAH_APP_ID`, `DOJAH_SECRET_KEY` | from step 4 |
@@ -106,7 +109,7 @@ The admin is created with a script, using the same database as production. From 
 ADMIN_EMAIL=you@example.com ADMIN_PASSWORD='Choose-A-Strong-1' npm run seed:admin
 ```
 
-Then sign in at `https://YOUR-SITE.netlify.app/admin/login`. (Do not commit the password anywhere.)
+Then sign in at `https://paysplitfin.netlify.app/admin/login`. (Do not commit the password anywhere.)
 
 ## 10. Smoke test (do this before you submit)
 
@@ -124,7 +127,7 @@ Then sign in at `https://YOUR-SITE.netlify.app/admin/login`. (Do not commit the 
 | Login works but you are signed out on refresh | Frontend is calling the API on a different origin. Remove `VITE_API_URL`, and check `_redirects` has your real Render URL |
 | First request is very slow | The free API was asleep. Check the cron-job.org pinger |
 | `CORS` errors | `CLIENT_URL` does not exactly match the site origin |
-| No emails | With `onboarding@resend.dev` only your own address receives mail. Verify a domain, or read codes in Render logs (`[email:dev]` only appears without a Resend key) |
+| No emails / "We couldn't send the email" | Check Render logs for `[email] Brevo send failed`. Usual causes: `EMAIL_FROM` is not the sender verified in Brevo, a wrong API key, or the Brevo account is not yet approved. Also check the spam folder |
 | KYC says it could not verify the number | In the sandbox, use the test NIN/BVN above |
 | `Payments are not configured` | `PAYSTACK_SECRET_KEY` missing on Render |
 | Build fails on `argon2` | Set the Node version to 20+ (`NODE_VERSION=20` in Render) |

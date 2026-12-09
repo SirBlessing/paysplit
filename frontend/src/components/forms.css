@@ -29,8 +29,9 @@
   color: var(--muted);
   pointer-events: none;
 }
-.money-input {
-  padding-left: 32px;
+/* .input.money-input beats the base .input padding whichever stylesheet loads last, so the text clears the ₦ sign */
+.input.money-input {
+  padding-left: 38px;
 }
 .segmented {
   display: inline-flex;

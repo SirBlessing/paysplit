@@ -90,3 +90,74 @@
     padding: 14px 18px 18px;
   }
 }
+
+/* Compact variant: a form that should fit on screen without a scrollbar (the Create Split Rule modal).
+   Only a scrollbar of last resort appears, on very short screens. */
+.fm-compact {
+  gap: 12px;
+  padding: 22px 24px 0;
+}
+.fm-compact .fm-sub {
+  margin-top: -8px;
+}
+.fm-compact .input {
+  min-height: 42px;
+  font-size: 14px;
+}
+.fm-compact .choice {
+  padding: 8px 12px;
+}
+.fm-compact .choice.on {
+  padding: 7px 11px;
+}
+.fm-compact .choice-ico {
+  width: 30px;
+  height: 30px;
+}
+.fm-compact .segmented button {
+  min-height: 32px;
+}
+.fm-compact .fm-actions {
+  margin: 4px -24px 0;
+  padding: 14px 24px 18px;
+}
+.fm-actions-single {
+  grid-template-columns: 1fr;
+}
+.fm-actions-single .btn {
+  min-height: 46px;
+}
+@media (max-height: 700px) {
+  .fm-compact {
+    gap: 8px;
+    padding-top: 16px;
+  }
+  .fm-compact .fm-title {
+    font-size: 17px;
+  }
+  .fm-compact .input {
+    min-height: 38px;
+  }
+  .fm-compact .choice-ico {
+    width: 26px;
+    height: 26px;
+  }
+  .fm-compact .segmented button {
+    min-height: 28px;
+  }
+  .fm-compact .fm-actions {
+    padding: 10px 24px 14px;
+  }
+  .fm-actions-single .btn {
+    min-height: 42px;
+  }
+}
+@media (max-width: 480px) {
+  .fm-compact {
+    padding: 18px 16px 0;
+  }
+  .fm-compact .fm-actions {
+    margin: 4px -16px 0;
+    padding: 12px 16px 16px;
+  }
+}

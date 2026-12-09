@@ -14,7 +14,7 @@ Everything below is free to use for this build. Provider accounts are my own san
 | Hosting (web) | **Netlify** | Free static hosting; its `/api/*` proxy keeps one origin for cookies |
 | Payments | **Paystack** (test mode) | Dedicated virtual accounts, bank name lookup, transfers, signed webhooks |
 | KYC | **Dojah** sandbox | Nigerian BVN/NIN lookup with selfie match, plus liveness |
-| Email | **Resend** | Free tier, simple API, good deliverability |
+| Email | **Brevo** (HTTPS API) | Free 300 emails/day, and one verified sender is enough (no domain needed) |
 | Scheduling | In-process timer + **cron-job.org** | Free pinger keeps the API awake and drives payday runs |
 | Auth | argon2 + JWT in httpOnly cookies | Strong password hashing; tokens that scripts cannot read |
 | Validation | **zod** | One schema validates and types request data at the edge |
@@ -33,7 +33,7 @@ Everything below is free to use for this build. Provider accounts are my own san
 
 **Dojah (sandbox) for KYC.** The brief asks for Nigerian KYC (NIN/BVN plus liveness). Dojah offers BVN/NIN selfie verification and a liveness endpoint behind one sandbox, with documented test values. The raw ID number is used for one request and never stored: only a keyed hash (for duplicate detection) and the last four digits are kept. International ID is shown in the design but not built, as the brief allows for Nigerian candidates.
 
-**Resend for email.** Free, a few lines of code, and clear errors. Without a key the app prints codes to the log, so local development never needs an email account.
+**Brevo for email.** I started with Resend, but its free plan only delivers to other people after you verify a domain, so reviewers signing up with their own addresses would never receive their codes. Brevo's free plan allows 300 emails a day and lets you verify a single sender address instead of a whole domain. It is used through its HTTPS API, not SMTP, because Render's free tier blocks outbound SMTP ports (25, 465, 587). The code supports both providers and picks one by which key is set; with neither, it prints codes to the log so local development never needs an email account. Trade-off: mail sent from a free-mail sender address can land in spam more often than mail from a verified domain, which is the first thing I would change with more time.
 
 **Render + Netlify.** Both are free and deploy from Git. The key decision is the Netlify `/api/*` proxy: the browser only ever sees the Netlify origin, so login cookies stay first-party, with no CORS or third-party-cookie issues. Trade-off: Render's free service sleeps when idle, so a free pinger (cron-job.org) calls a protected tick endpoint every minute. That wakes the server and runs reconciliation and payday sweeps.
 
@@ -43,8 +43,8 @@ Everything below is free to use for this build. Provider accounts are my own san
 
 ## Sandboxes and accounts used
 
-- Neon (Postgres), Render (API), Netlify (web), Resend (email), Paystack (test mode), Dojah (sandbox), cron-job.org (pinger).
-- No paid plans and no real money. Paystack keys are `sk_test_` keys only, and the app warns if a live key is configured.
+- Neon (Postgres), Render (API), Netlify (web), Brevo (email), Paystack (test mode), Dojah (sandbox), cron-job.org (pinger).
+- No paid plans and no real money. Paystack keys are `sk_test_` keys only, and `npm run doctor` warns if a live key is configured.
 
 ## What I would do next
 
