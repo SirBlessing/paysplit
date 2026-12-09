@@ -1,0 +1,119 @@
+.alloc {
+  padding: 20px;
+  border: 1px solid var(--primary-100);
+  border-radius: 18px;
+  background: linear-gradient(180deg, var(--primary-50), #fff 80%);
+}
+.alloc-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+.alloc-top > div:first-child {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+.alloc-label {
+  font-size: 12px;
+  color: var(--muted);
+}
+.alloc-big {
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.alloc-big.muted {
+  color: var(--muted);
+}
+.alloc-nums {
+  display: flex;
+  gap: 28px;
+  text-align: right;
+}
+.alloc-nums span {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+}
+.alloc-nums strong {
+  font-size: 18px;
+  color: var(--ink);
+}
+.alloc-nums strong.ok {
+  color: var(--success);
+}
+.alloc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 20px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.alloc-meta b {
+  color: var(--ink);
+}
+.alloc-bar {
+  display: flex;
+  height: 12px;
+  margin-top: 8px;
+  border-radius: 8px;
+  background: #e8edf3;
+  overflow: hidden;
+}
+.alloc-bar span {
+  display: block;
+  height: 100%;
+}
+.alloc-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  color: var(--text);
+}
+.alloc-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.alloc-legend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.alloc .form-error {
+  margin-top: 14px;
+}
+.muted {
+  color: var(--muted);
+}
+.notice-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 14px 18px;
+  border: 1px solid var(--primary-100);
+  border-radius: 16px;
+  background: linear-gradient(90deg, var(--primary-50), #fff);
+}
+.notice-card strong {
+  color: var(--ink);
+}
+.notice-card p {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--muted);
+}

@@ -1,0 +1,6 @@
+.txn-range { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; padding: 0 0 14px; }
+.txn-range label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+.txn-range .input { min-height: 38px; width: 160px; font-size: 13px; }
+.txn-range .link-btn { align-self: center; font-size: 13px; }
+.txn-ref { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; white-space: nowrap; }
+.big-empty { padding: 56px 16px; }

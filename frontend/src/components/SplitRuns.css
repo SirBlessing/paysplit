@@ -1,0 +1,101 @@
+.runs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.runs li + li {
+  border-top: 1px solid var(--line);
+}
+.runs li.open {
+  background: var(--bg);
+}
+.run-head {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.2fr 1.4fr auto 24px;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+.run-head:hover {
+  background: var(--bg);
+}
+.run-main,
+.run-amt,
+.run-status {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.run-main strong,
+.run-amt strong {
+  font-size: 14px;
+  color: var(--ink);
+}
+.run-head small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.run-status {
+  align-items: flex-start;
+}
+.runs-next {
+  font-size: 12px;
+  color: var(--muted);
+}
+.run-detail {
+  padding: 0 16px 14px;
+  overflow-x: auto;
+}
+.run-items {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.run-items th {
+  padding: 10px 12px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+}
+.run-items td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.run-items tr:last-child td {
+  border-bottom: 0;
+}
+.run-items .num {
+  text-align: right;
+  white-space: nowrap;
+}
+.retry-btn {
+  margin-left: 8px;
+}
+.run-items .fail-note {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--danger);
+}
+@media (max-width: 720px) {
+  .run-head {
+    grid-template-columns: 1fr auto 24px;
+  }
+  .run-amt {
+    grid-column: 1 / 2;
+    grid-row: 2;
+  }
+}

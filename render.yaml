@@ -1,0 +1,43 @@
+# Optional Render Blueprint. Secrets are entered in the Render dashboard (sync: false), never committed.
+services:
+  - type: web
+    name: paysplit-api
+    runtime: node
+    rootDir: backend
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 20
+      - key: RUN_MIGRATIONS
+        value: "true"
+      - key: ALLOW_SIMULATION
+        value: "true"
+      - key: DOJAH_BASE_URL
+        value: https://sandbox.dojah.io
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: ID_HASH_SECRET
+        sync: false
+      - key: CRON_SECRET
+        sync: false
+      - key: CLIENT_URL
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+      - key: PAYSTACK_SECRET_KEY
+        sync: false
+      - key: PAYOUTS_MODE
+        sync: false
+      - key: DOJAH_APP_ID
+        sync: false
+      - key: DOJAH_SECRET_KEY
+        sync: false

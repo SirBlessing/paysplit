@@ -1,0 +1,31 @@
+{
+  "name": "paysplit-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node --watch --env-file=.env src/server.js",
+    "start": "node src/server.js",
+    "migrate": "node --env-file=.env -e \"import('./src/config/db.js').then(m => m.migrate()).then(() => process.exit(0)).catch(e => { console.error(e); process.exit(1); })\"",
+    "seed": "node --env-file=.env scripts/seed-demo.js",
+    "seed:admin": "node --env-file=.env scripts/seed-admin.js",
+    "doctor": "node --env-file=.env scripts/doctor.js"
+  },
+  "dependencies": {
+    "argon2": "^0.41.1",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "pdfkit": "^0.15.2",
+    "pg": "^8.13.1",
+    "resend": "^4.0.1",
+    "zod": "^3.24.1"
+  }
+}

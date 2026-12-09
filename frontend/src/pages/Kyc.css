@@ -1,0 +1,62 @@
+/* Layout for /kyc. Fields, buttons, modal and errors come from the app's shared styles. */
+.kyc-shell { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 16px; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius-xl); background: var(--surface); }
+
+.kyc-side { display: flex; flex-direction: column; align-items: center; gap: 28px; padding: 36px 24px; border-radius: 18px; background: linear-gradient(180deg, var(--primary-50), #fff 90%); }
+.kyc-badge { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 20px; background: #fff; color: var(--muted); box-shadow: var(--shadow-md); }
+.kyc-steps { display: flex; flex-direction: column; gap: 18px; margin: 0; padding: 0; list-style: none; }
+.kyc-step { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; color: var(--muted); text-align: center; }
+.kyc-step.is-current { color: var(--primary-strong); }
+.kyc-step.is-done { color: var(--text); }
+.kyc-dot { display: grid; place-items: center; width: 22px; height: 22px; border: 1.5px solid var(--line-strong); border-radius: 50%; background: #fff; color: #fff; }
+.kyc-step.is-current .kyc-dot { border-color: var(--primary-strong); background: var(--primary-strong); }
+.kyc-step.is-done .kyc-dot { border-color: var(--ink); background: var(--ink); }
+.kyc-side-note { max-width: 240px; margin-top: auto; font-size: 13px; line-height: 1.5; text-align: center; color: var(--ink); }
+
+.kyc-main { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line); border-radius: 18px; background: var(--bg); }
+.kyc-nav { display: flex; justify-content: space-between; padding: 10px 18px; }
+.kyc-nav-btn { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 0 6px; border: 0; background: none; font-size: 13px; font-weight: 500; color: var(--text); }
+.kyc-skip { color: var(--primary-strong); }
+.kyc-nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.kyc-card { flex: 1; margin: 0 12px 12px; padding: clamp(24px, 5vw, 56px) clamp(20px, 6vw, 64px); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
+.kyc-card h2 { font-size: 24px; font-weight: 500; color: var(--ink); }
+.kyc-sub { margin: 6px 0 24px; font-size: 14px; color: var(--muted); }
+.kyc-fields { display: flex; flex-direction: column; gap: 18px; margin-top: 18px; }
+.kyc-card .form-error { margin-top: 16px; }
+.kyc-cta { margin-top: 28px; min-height: 48px; }
+
+.kyc-phone { display: flex; align-items: stretch; }
+.kyc-prefix { display: grid; place-items: center; padding: 0 14px; border: 1px solid var(--line-strong); border-right: 0; border-radius: var(--radius-md) 0 0 var(--radius-md); background: var(--bg); font-size: 15px; color: var(--text); }
+.kyc-phone .input { border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+
+.kyc-regions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.kyc-region { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: var(--radius-md); }
+.kyc-region span { display: flex; flex-direction: column; }
+.kyc-region strong { font-size: 13px; color: var(--ink); }
+.kyc-region small { font-size: 11px; color: var(--muted); }
+.kyc-region.is-on { border: 2px solid var(--ink); padding: 11px 13px; }
+.kyc-region.is-off { opacity: 0.55; cursor: not-allowed; }
+.kyc-region input { accent-color: var(--ink); margin-top: 2px; }
+
+.kyc-stage { position: relative; aspect-ratio: 16 / 9; max-height: 340px; width: 100%; overflow: hidden; border-radius: 14px; background: #1b222b; }
+.kyc-video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+.kyc-oval { position: absolute; top: 50%; left: 50%; height: 88%; aspect-ratio: 1; transform: translate(-50%, -50%); border: 3px solid #2fbf5b; border-radius: 50%; box-shadow: 0 0 0 999px rgba(11, 15, 20, 0.45); pointer-events: none; }
+.kyc-oval.is-error { border-color: var(--danger); }
+.kyc-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: rgba(11, 15, 20, 0.6); font-size: 14px; color: #fff; }
+.kyc-caption { margin-top: 10px; text-align: center; font-size: 12px; font-weight: 500; color: var(--ink); }
+
+.kyc-modal { padding: 36px 28px 28px; text-align: center; background: radial-gradient(circle at 50% 22%, var(--primary-100), #fff 62%); }
+.kyc-modal-badge { display: grid; place-items: center; width: 84px; height: 84px; margin: 0 auto 18px; border-radius: 50%; background: linear-gradient(180deg, #1b5fa8, #0b2a4a); color: #fff; }
+.kyc-modal h2 { font-size: 18px; font-weight: 500; color: var(--ink); }
+.kyc-modal p { margin: 6px 0 22px; font-size: 13px; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .kyc-shell { grid-template-columns: 1fr; }
+  .kyc-side { padding: 24px 16px; gap: 18px; }
+  .kyc-steps { flex-direction: row; gap: 12px; align-items: flex-start; }
+  .kyc-step { font-size: 12px; max-width: 90px; }
+  .kyc-side-note { margin-top: 0; }
+}
+@media (max-width: 560px) {
+  .kyc-regions { grid-template-columns: 1fr; }
+  .kyc-stage { aspect-ratio: 1; }
+}

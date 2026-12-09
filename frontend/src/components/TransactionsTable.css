@@ -1,0 +1,90 @@
+.table-scroll {
+  position: relative; /* keeps visually-hidden text inside the scroller (it was widening the page) */
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.txn-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.txn-table th {
+  padding: 12px 14px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.txn-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.txn-table tbody tr {
+  cursor: pointer;
+}
+.txn-table tbody tr:hover {
+  background: var(--bg);
+}
+.txn-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.txn-table .num {
+  text-align: right;
+}
+.txn-dest {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.txn-name {
+  font-weight: 500;
+  color: var(--ink);
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.txn-icon {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+}
+.txn-cat {
+  display: inline-block;
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  font-size: 12px;
+  color: var(--text);
+}
+.txn-date {
+  color: var(--text);
+}
+.txn-amt {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.txn-go {
+  width: 48px;
+  text-align: right;
+}
+.tone-in { color: #15803d; }
+.tone-wallet { color: #1877c3; }
+.tone-out { color: #c62828; }
+.txn-icon.tone-in { background: #e6f6ea; }
+.txn-icon.tone-wallet { background: var(--primary-100); }
+.txn-icon.tone-out { background: var(--danger-bg); }
+
+@media (max-width: 720px) {
+  .hide-sm {
+    display: none;
+  }
+}

@@ -1,0 +1,25 @@
+.popover {
+  position: relative;
+  display: inline-block;
+}
+.popover-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  z-index: 50;
+  max-width: calc(100vw - 24px);
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+  animation: pop-in 0.14s ease-out;
+}
+.popover-right {
+  right: 0;
+}
+.popover-left {
+  left: 0;
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(-4px); }
+}
