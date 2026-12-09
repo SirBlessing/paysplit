@@ -1,5 +1,5 @@
 # Netlify: send /api/* to the backend so the browser sees ONE origin (cookies keep working).
 # 1. Replace the URL below with your Render backend URL.
 # 2. Keep the SPA fallback as the last line.
-/api/*  https://YOUR-BACKEND.onrender.com/api/:splat  200
+/api/*  https://paysplit-smwv.onrender.com/api/:splat  200
 /*      /index.html                                   200
