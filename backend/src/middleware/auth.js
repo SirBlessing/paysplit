@@ -38,7 +38,7 @@ export const requireAuth = asyncHandler(async (req, _res, next) => {
   const { rows } = await query(
     `SELECT id, first_name, last_name, email, phone, country, email_verified,
             (password_hash IS NOT NULL) AS has_password,
-            kyc_status, kyc_tier, employer, monthly_salary_kobo, payday_day, onboarding_done, role, created_at
+            kyc_status, kyc_tier, employer, monthly_salary_kobo, payday_day, onboarding_done, role, created_at, avatar_updated_at
        FROM users WHERE id = $1`,
     [payload.sub]
   );
@@ -80,4 +80,6 @@ export const toUserDto = (u) => ({
   monthlySalaryKobo: u.monthly_salary_kobo,
   paydayDay: u.payday_day,
   onboardingDone: u.onboarding_done,
+  // changes whenever the photo changes; the app uses it to build /api/profile/avatar?v=... (null = no photo)
+  avatarVersion: u.avatar_updated_at ? new Date(u.avatar_updated_at).getTime() : null,
 });

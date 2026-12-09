@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api, naira } from '../api/client.js';
 import { TextField } from '../components/forms.jsx';
@@ -11,7 +11,9 @@ import { toneOfWallet } from '../components/walletTones.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useApi } from '../hooks/useApi.js';
 import { useSubmit } from '../hooks/useSubmit.js';
-import { fmtDate, initials } from '../utils/format.js';
+import { fmtDate } from '../utils/format.js';
+import { resizeToJpeg } from '../utils/image.js';
+import Avatar from '../components/Avatar.jsx';
 import './Profile.css';
 
 const SUPPORT_EMAIL = import.meta.env.VITE_SUPPORT_EMAIL; // set in .env to show a "Contact support" link
@@ -35,10 +37,43 @@ function CopyButton({ text, label }) {
 
 function IdentityCard({ data }) {
   const { user, accountRef, memberSince } = data;
+  const { user: me, refresh } = useAuth(); // the signed-in user carries the latest photo version
+  const fileRef = useRef(null);
+  const [busy, setBusy] = useState(false);
+  const [photoError, setPhotoError] = useState('');
+
+  const onPick = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = ''; // lets the same file be chosen again
+    if (!file) return;
+    setBusy(true);
+    setPhotoError('');
+    try {
+      await api.put('/profile/avatar', { image: await resizeToJpeg(file) });
+      await refresh();
+    } catch (err) {
+      setPhotoError(err.message || 'We could not update your photo.');
+    } finally {
+      setBusy(false);
+    }
+  };
+  const removePhoto = async () => {
+    setBusy(true);
+    setPhotoError('');
+    try {
+      await api.del('/profile/avatar');
+      await refresh();
+    } catch (err) {
+      setPhotoError(err.message || 'We could not remove your photo.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
   return (
     <section className="pf-hero" aria-label="Your profile">
       <div className="pf-who">
-        <span className="avatar pf-avatar" aria-hidden="true">{initials(user.firstName, user.lastName)}</span>
+        <Avatar user={me} first={user.firstName} last={user.lastName} className="avatar pf-avatar" />
         <div>
           <h2>{user.firstName} {user.lastName}</h2>
           <small>Tier {user.kycTier || 0}{user.kycStatus !== 'verified' && <> · <Link to="/kyc">Verify identity</Link></>}</small>
@@ -48,7 +83,12 @@ function IdentityCard({ data }) {
         <div><dt>Account ID:</dt><dd>{accountRef} <CopyButton text={accountRef} label="Copy account ID" /></dd></div>
         <div><dt>Member since:</dt><dd>{monthYear(memberSince)}</dd></div>
       </dl>
-      <button type="button" className="btn btn-outline btn-block" disabled title="Profile photos are coming soon">Change profile photo</button>
+      <input ref={fileRef} type="file" accept="image/png,image/jpeg,image/webp" hidden onChange={onPick} aria-label="Choose a profile photo" />
+      <button type="button" className="btn btn-outline btn-block" onClick={() => fileRef.current?.click()} disabled={busy}>
+        {busy ? <span className="spinner" aria-label="Saving photo" /> : 'Change profile photo'}
+      </button>
+      {me?.avatarVersion && !busy && <button type="button" className="link-btn pf-remove" onClick={removePhoto}>Remove photo</button>}
+      {photoError && <p className="form-error" role="alert">{photoError}</p>}
     </section>
   );
 }

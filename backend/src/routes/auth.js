@@ -136,7 +136,7 @@ router.post(
     const { email: addr, password: pw, remember } = req.body;
     const { rows } = await query(
       `SELECT id, first_name, last_name, email, phone, country, email_verified, password_hash,
-              kyc_status, kyc_tier, employer, monthly_salary_kobo, payday_day, onboarding_done, role
+              kyc_status, kyc_tier, employer, monthly_salary_kobo, payday_day, onboarding_done, role, avatar_updated_at
          FROM users WHERE email = $1`,
       [addr]
     );

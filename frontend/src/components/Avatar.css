@@ -1,0 +1,6 @@
+/* A photo avatar keeps the size and round shape of the initials avatar it replaces. */
+img.avatar-img {
+  display: block;
+  object-fit: cover;
+  background: var(--bg);
+}

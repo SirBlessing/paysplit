@@ -66,3 +66,4 @@
 @media (max-width: 980px) { .pf-layout { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .pf-grid { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .pf-switch, .pf-switch span { transition: none; } }
+.pf-remove { align-self: center; font-size: 12px; }

@@ -28,7 +28,7 @@ router.post(
     const { email, password, remember } = req.body;
     const { rows } = await query(
       `SELECT id, first_name, last_name, email, phone, country, email_verified, password_hash,
-              kyc_status, kyc_tier, employer, monthly_salary_kobo, payday_day, onboarding_done, role
+              kyc_status, kyc_tier, employer, monthly_salary_kobo, payday_day, onboarding_done, role, avatar_updated_at
          FROM users WHERE email = $1 AND role = 'admin'`,
       [email]
     );
@@ -58,7 +58,7 @@ const employeeId = (req) => {
 const getEmployee = async (id) => {
   const { rows } = await query(
     `SELECT id, first_name, last_name, email, phone, country, email_verified, kyc_status, employer,
-            monthly_salary_kobo, payday_day, created_at
+            monthly_salary_kobo, payday_day, created_at, avatar_updated_at
        FROM users WHERE id = $1 AND role = 'user'`,
     [id]
   );
@@ -224,6 +224,7 @@ router.get(
         joinedAt: u.created_at,
         kycStatus: u.kyc_status,
         employer: u.employer,
+        avatarVersion: u.avatar_updated_at ? new Date(u.avatar_updated_at).getTime() : null,
       },
       stats: {
         wallets: { count: wallets.rows[0].n, totalKobo: wallets.rows[0].total },
@@ -238,6 +239,19 @@ router.get(
         canPay: !paidThisMonth && !!u.monthly_salary_kobo && acct.rowCount > 0,
       },
     });
+  })
+);
+
+// Employee photo for the detail header (admins only).
+router.get(
+  '/users/:id/avatar',
+  asyncHandler(async (req, res) => {
+    const id = employeeId(req);
+    await getEmployee(id);
+    const { rows } = await query('SELECT avatar FROM users WHERE id = $1', [id]);
+    if (!rows[0]?.avatar) throw new HttpError(404, 'No profile photo');
+    res.set({ 'Content-Type': 'image/jpeg', 'Cache-Control': 'private, max-age=86400' });
+    res.send(rows[0].avatar);
   })
 );
 

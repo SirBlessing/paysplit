@@ -336,3 +336,9 @@ CREATE TABLE IF NOT EXISTS admin_audit_log (
 );
 CREATE INDEX IF NOT EXISTS idx_admin_audit_target ON admin_audit_log (target_user_id, created_at DESC);
 
+-- ───────────── v8: profile photos ─────────────
+-- A small (256x256) JPEG, resized in the browser and checked on the server. Stored in the database so no file
+-- storage service is needed on the free tier. avatar_updated_at doubles as a cache-busting version number.
+ALTER TABLE users ADD COLUMN IF NOT EXISTS avatar BYTEA;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS avatar_updated_at TIMESTAMPTZ;
+

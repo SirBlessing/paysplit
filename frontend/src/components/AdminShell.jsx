@@ -1,6 +1,6 @@
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
-import { initials } from '../utils/format.js';
+import Avatar from './Avatar.jsx';
 import { LogoMark } from './Logo.jsx';
 import './AppShell.css';
 
@@ -31,7 +31,7 @@ export default function AdminShell() {
           </nav>
           <div className="shell-actions">
             <Link to="/admin/settings" className="user-chip" aria-label={`Admin settings for ${user.firstName}`}>
-              <span className="avatar" aria-hidden="true">{initials(user.firstName, user.lastName)}</span>
+              <Avatar user={user} />
               <span className="user-chip-name">{user.firstName}</span>
             </Link>
           </div>

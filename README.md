@@ -17,7 +17,7 @@ PaySplit automatically splits a person's salary into savings wallets and transfe
 - A **dedicated salary account number** (Paystack dedicated virtual account). Salary lands there, and that arrival triggers the split. The user's own bank account is never debited.
 - **Savings wallets** with optional targets, **recipients** (bank account name is verified before saving), and **split rules** by fixed amount and/or percentage.
 - The split runs **automatically** on payday and can be **run manually**.
-- Dashboard, transaction history with search and filters, per-transaction receipts (PDF), CSV statements, in-app and email notifications (with per-event switches), and profile and settings.
+- Dashboard, transaction history with search and filters, per-transaction receipts (PDF), CSV statements, in-app and email notifications (with per-event switches), and profile and settings (including a profile photo).
 - A guided **setup checklist** that walks a new user from salary details to their first rule.
 
 **For an admin (employer side)**
@@ -132,14 +132,9 @@ The frontend needs no variables in production: it calls `/api` and Netlify forwa
 4. As the admin, open **Manage Users → Pay salary** for that employee, or use **Simulate salary** on the Split Rules page.
 5. Watch the split appear in **Transactions**, open a row for the receipt, and check the bell for notifications.
 
-## Test accounts (for reviewers)
+## Test accounts
 
-| Role | Sign in at | Email | Password |
-|---|---|---|---|
-| Employee | `/` (Login) | `ADD-EMPLOYEE-EMAIL` | `ADD-PASSWORD` |
-| Admin | `/admin/login` | `ADD-ADMIN-EMAIL` | `ADD-PASSWORD` |
-
-You can also create your own account: sign-up codes are emailed through Brevo. If a code is slow, check the spam folder. These are sandbox accounts with no real money or data.
+Reviewer logins (an employee and an admin) are provided in the **submission notes**, not in this public repository. You can also create your own employee account: sign-up codes are emailed through Brevo, so check the spam folder if one is slow. These are sandbox accounts with no real money or data.
 
 ## Project layout
 
@@ -168,7 +163,6 @@ frontend/
 ## Known limitations
 
 - International ID verification and SMS alerts are shown as "coming soon". The backend is Nigeria-only, as the brief allows.
-- Profile photos are not supported (no file storage on the free tier).
 - Admin transaction rows are read-only (the detail drawer shows the signed-in user's own data).
 - Automated tests are limited. The money logic (`splitMath.js`) is pure and easy to test, and is the best place to add them next.
 - Free-tier hosting: the API sleeps when idle. The pinger in the deployment guide wakes it. The first request after a long idle can take about a minute.

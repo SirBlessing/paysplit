@@ -1,13 +1,14 @@
 import { useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { naira } from '../../api/client.js';
+import { api, naira } from '../../api/client.js';
+import Avatar from '../../components/Avatar.jsx';
 import Icon, { categoryIcon } from '../../components/icons.jsx';
 import PageHeader from '../../components/PageHeader.jsx';
 import Pagination from '../../components/Pagination.jsx';
 import TransactionsTable from '../../components/TransactionsTable.jsx';
 import { toneOfWallet } from '../../components/walletTones.js';
 import { useApi, useDebounced } from '../../hooks/useApi.js';
-import { fmtCalendarDate, fmtDate, initials } from '../../utils/format.js';
+import { fmtCalendarDate, fmtDate } from '../../utils/format.js';
 import { ruleValueText } from '../../utils/rules.js';
 import { PaySalaryConfirm, ordinal } from './adminBits.jsx';
 import './Admin.css';
@@ -242,7 +243,7 @@ export default function AdminUserDetail() {
       />
 
       <section className="ad-profile" aria-label="Employee">
-        <span className="ad-avatar" aria-hidden="true">{initials(...e.name.split(' ').slice(0, 2))}</span>
+        <Avatar className="ad-avatar" src={e.avatarVersion ? api.url(`/admin/users/${id}/avatar?v=${e.avatarVersion}`) : null} first={e.name.split(' ')[0]} last={e.name.split(' ').slice(1).join(' ')} />
         <div>
           <h2>{e.name} <span className={`pill ${verified ? 'pill-success' : ''}`}>{verified ? 'Verified' : 'Not verified'}</span></h2>
           <div className="ad-profile-meta"><span>{e.email}</span><span>Country: {e.country || '-'}</span><span>Joined: {fmtDate(e.joinedAt)}</span></div>

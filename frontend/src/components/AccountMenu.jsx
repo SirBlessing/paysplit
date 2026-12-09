@@ -2,11 +2,11 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useApi } from '../hooks/useApi.js';
-import { initials } from '../utils/format.js';
 import Icon from './icons.jsx';
 import Modal from './Modal.jsx';
 import Popover from './Popover.jsx';
 import './AccountMenu.css';
+import Avatar from './Avatar.jsx';
 
 function CopyButton({ text }) {
   const [done, setDone] = useState(false);
@@ -49,7 +49,7 @@ export default function AccountMenu({ open, onOpenChange }) {
         onOpenChange={onOpenChange}
         trigger={(p) => (
           <button type="button" className="user-chip" {...p} aria-label={`Account menu for ${user.firstName}`}>
-            <span className="avatar" aria-hidden="true">{initials(user.firstName, user.lastName)}</span>
+            <Avatar user={user} />
             <span className="user-chip-name">{user.firstName}</span>
           </button>
         )}
@@ -57,7 +57,7 @@ export default function AccountMenu({ open, onOpenChange }) {
         {(close) => (
           <div className="acct">
             <div className="acct-head">
-              <span className="avatar avatar-lg" aria-hidden="true">{initials(user.firstName, user.lastName)}</span>
+              <Avatar user={user} className="avatar avatar-lg" />
               <div>
                 <strong>{user.firstName} {user.lastName}</strong>
                 <small>Tier {user.kycTier || 0}</small>

@@ -49,6 +49,6 @@ Everything below is free to use for this build. Provider accounts are my own san
 ## What I would do next
 
 1. Automated tests for the money core (`splitMath`, ledger invariants, transfer state machine).
-2. Real file storage for profile photos, and an international ID provider.
+2. An international ID provider, and object storage for profile photos (today they are resized in the browser to a small 256px JPEG, validated on the server, and kept in Postgres, which is fine at this scale and needs no extra service).
 3. A proper job runner once off the free tier.
 4. Download receipts for admins and an admin audit-log viewer.

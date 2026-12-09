@@ -8,7 +8,8 @@ import PasswordField, { passwordIssue } from '../../components/PasswordField.jsx
 import { useAuth } from '../../context/AuthContext.jsx';
 import { useApi } from '../../hooks/useApi.js';
 import { useSubmit } from '../../hooks/useSubmit.js';
-import { fmtDate, initials } from '../../utils/format.js';
+import Avatar from '../../components/Avatar.jsx';
+import { fmtDate } from '../../utils/format.js';
 import './Admin.css';
 
 function Details({ user }) {
@@ -100,7 +101,7 @@ export default function AdminSettings() {
       <div className="ad-settings">
         <aside className="ad-me" aria-label="Your admin account">
           <div className="ad-me-top">
-            <span className="avatar avatar-lg" aria-hidden="true">{initials(user.firstName, user.lastName)}</span>
+            <Avatar user={user} className="avatar avatar-lg" />
             <div><h2>{user.firstName} {user.lastName}</h2><small>Super Admin</small></div>
           </div>
           <dl>

@@ -79,8 +79,12 @@ if (env('DATABASE_URL')) {
 }
 
 // ── 3. Email ──
-section('Email (Resend)');
-if (!env('RESEND_API_KEY')) {
+section('Email');
+if (env('BREVO_API_KEY')) {
+  line('ok', 'BREVO_API_KEY', 'set (Brevo is used for email)');
+  line(env('EMAIL_FROM') ? 'ok' : 'fail', 'EMAIL_FROM', env('EMAIL_FROM') ? env('EMAIL_FROM') : 'missing. Use the sender address you verified in Brevo, e.g. PaySplit <you@gmail.com>');
+  line('warn', 'Brevo sender', 'EMAIL_FROM must be a sender you verified in Brevo (Senders, Domains & Dedicated IPs → Senders)');
+} else if (!env('RESEND_API_KEY')) {
   line('warn', 'RESEND_API_KEY', 'not set. That is fine for local testing: verification codes print in the backend terminal');
 } else {
   line(env('RESEND_API_KEY').startsWith('re_') ? 'ok' : 'warn', 'RESEND_API_KEY', env('RESEND_API_KEY').startsWith('re_') ? 'set' : 'does not look like a Resend key (should start with re_)');

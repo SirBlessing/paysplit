@@ -50,6 +50,8 @@ app.use(cookieParser());
 
 // Selfie uploads (base64 JPEG) need a bigger body limit than the default below.
 app.use('/api/kyc/verify', express.json({ limit: '3mb' }));
+// Profile photos arrive as a small base64 JPEG (about 20-60 KB after the browser resizes it).
+app.use('/api/profile/avatar', express.json({ limit: '250kb' }));
 
 // Keep the raw body: Paystack webhook signatures are HMAC-SHA512 over the exact bytes.
 app.use(
