@@ -35,11 +35,16 @@ export function parseSelfie(input) {
   return b64;
 }
 
+// The Dojah sandbox knows only ONE test NIN and ONE test BVN, so every tester would look like "the same person"
+// and the one-account-per-ID rule would lock everyone out after the first. In sandbox mode the hash is salted with
+// the user id, which switches that rule off for test data. With real (production) Dojah keys it is enforced.
+const SANDBOX = /sandbox/i.test(process.env.DOJAH_BASE_URL || '');
+
 // Never store the raw BVN/NIN: keep a keyed hash (for duplicate detection) and the last 4 digits.
-const hashId = (method, number) =>
+const hashId = (method, number, userId) =>
   crypto
     .createHmac('sha256', process.env.ID_HASH_SECRET || process.env.JWT_SECRET)
-    .update(`${method}:${number}`)
+    .update(SANDBOX ? `${method}:${number}:${userId}` : `${method}:${number}`)
     .digest('hex');
 
 // ── Verification flow ──
@@ -58,7 +63,7 @@ export async function runVerification(user, { method, number, image }) {
     throw new HttpError(429, 'Too many verification attempts. Please try again tomorrow.');
   }
 
-  const idHash = hashId(method, number);
+  const idHash = hashId(method, number, user.id);
   const dup = await query(
     `SELECT 1 FROM kyc_verifications
       WHERE id_hash = $1 AND id_status = 'verified' AND liveness_status = 'verified'

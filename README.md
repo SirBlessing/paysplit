@@ -42,7 +42,7 @@ Rule order is by priority, then oldest first. A rule that needs more than what i
 ## Security
 
 - Passwords hashed with **argon2**. Sessions are **JWTs in httpOnly, Secure cookies** (not readable by JavaScript).
-- OTP codes and ID numbers are never stored in plain text: codes as HMAC hashes, BVN/NIN as a keyed hash plus last 4 digits only. A BVN/NIN can verify only one account.
+- OTP codes and ID numbers are never stored in plain text: codes as HMAC hashes, BVN/NIN as a keyed hash plus last 4 digits only. A BVN/NIN can verify only one account with live Dojah keys. The Dojah sandbox has just one test NIN and one test BVN, so this rule is switched off in sandbox mode and every tester can verify with the same test values.
 - **zod** validation on inputs, **helmet**, CORS locked to the app origin, `Cache-Control: no-store` on API responses, and rate limits (global, plus stricter on login, OTP, KYC and password change).
 - Authorization is enforced on the server for every request. Admin routes check the role each time, and the UI is never the only guard.
 - Secrets only in environment variables. KYC photos are not stored.
@@ -120,7 +120,7 @@ The frontend needs no variables in production: it calls `/api` and Netlify forwa
 
 ### Sandbox test values
 
-- **Dojah sandbox:** use the documented test values, not real ones. NIN `70123456789`, BVN `22222222222`.
+- **Dojah sandbox:** use the documented test values, not real ones. NIN `70123456789`, BVN `22222222222`. Any number of test accounts can use them, and use a clear photo of a face for the selfie.
 - **Paystack recipient (test):** Zenith Bank (`057`), account `1000000001`.
 - Without Dojah or Paystack set up, the seed script covers most flows.
 
