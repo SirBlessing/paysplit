@@ -4,10 +4,47 @@ PaySplit automatically splits a person's salary into savings wallets and transfe
 
 > Built for the Talent Nation Full Stack Engineer assessment. **Everything runs against provider sandboxes in test mode. No real money moves.**
 
-- **Live app:** [https://paysplitfin.netlify.app](https://paysplitfin.netlify.app) &nbsp;|&nbsp; **Admin:** [https://paysplitfin.netlify.app/admin/login](https://paysplitfin.netlify.app/admin/login)
-- **API:** `https://paysplit-smwv.onrender.com` (health check: `/health`)
-- **Demo video:** `ADD-LINK`
-- **Tool choices and why:** [`docs/TOOLS.md`](docs/TOOLS.md) &nbsp;|&nbsp; **Deploying:** [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)
+## Deliverables
+
+| Deliverable | Where |
+|---|---|
+| Public code repository | This repository |
+| README: setup, how to run, overview of the approach | This file: [Overview of the approach](#overview-of-the-approach) and [Setup and run locally](#setup-and-run-locally) |
+| Working deployment on a free host | **Live app:** [paysplitfin.netlify.app](https://paysplitfin.netlify.app) (admin: [/admin/login](https://paysplitfin.netlify.app/admin/login)). **API:** [paysplit-smwv.onrender.com](https://paysplit-smwv.onrender.com/health). Hosted on Netlify, Render and Neon free tiers |
+| Demo video (3-5 minutes) | [Watch the demo on Google Drive](https://drive.google.com/file/d/1kQE79RDrsEIDnTxaDX4pf9vhzLCgbGoM/view?usp=drive_link) [https://drive.google.com/file/d/1kQE79RDrsEIDnTxaDX4pf9vhzLCgbGoM/view?usp=drive_link] |
+| Tool-choice write-up (required) | [`docs/TOOLS.md`](docs/TOOLS.md), summarised in [Tech stack and why](#tech-stack-and-why) below |
+
+## Overview of the approach
+
+**The problem.** People who are paid monthly still move their salary by hand: some to savings, some to family, some to rent or school fees. PaySplit does it for them, from rules they set once.
+
+**How it works, end to end**
+1. A user signs up and completes **KYC** (BVN or NIN plus a selfie liveness check, Dojah sandbox). Only then can money be sent.
+2. They get a **dedicated salary account number** (Paystack dedicated virtual account). Salary is paid into it. The user's own bank account is never debited.
+3. When salary arrives (a signed Paystack webhook, or "Pay salary" from the admin portal in the sandbox), the **split engine** applies the user's rules in priority order. Rules are a fixed amount or a percentage, going to a savings wallet or to a recipient's bank account.
+4. Every movement is a balanced entry in a **double-entry ledger**. The user sees balances, history, receipts, statements and notifications.
+
+**Design priorities, in this order:** correct money, then safe retries, then security, then breadth of features.
+- **Correct money:** integer kobo only, a ledger whose debits equal credits (enforced by the database), and `allocated + remainder = income` on every split. Details in [How it handles money](#how-it-handles-money).
+- **Safe retries:** every transfer, pay-in and pay cycle has a unique key in the database, so a retry, a duplicate webhook or two overlapping jobs can never pay twice.
+- **Provider failures are handled, not hidden:** an unknown outcome (timeout, 5xx) is reconciled later instead of being guessed, and only a definite failure refunds the user.
+- **A smaller, correct slice over a large, broken one:** there is no job queue (free hosts sleep and poolers break queue locks). Every background step is safe to run any number of times.
+- **Real integrations:** sign-in, KYC, payments and email use real provider sandboxes. The one simulated step is salary *arrival*, because the Paystack sandbox cannot receive a real bank transfer. It runs through the same code as a real webhook.
+
+## Tech stack and why
+
+| Layer | Choice | Why |
+|---|---|---|
+| Frontend | React 18 + Vite, hosted on **Netlify** | Fast to build forms, tables and a wizard. Netlify's free `/api` proxy keeps one origin, so login cookies stay first-party |
+| Backend | Node 20 + Express, hosted on **Render** | One language end to end, and explicit code around money. Free web service with health checks |
+| Database | PostgreSQL on **Neon** | Real transactions, constraints and triggers do the heavy lifting for ledger accuracy. Free tier |
+| Payments | **Paystack** (test mode) | Dedicated virtual accounts, bank name check, transfers and signed webhooks in one sandbox |
+| KYC | **Dojah** (sandbox) | Nigerian BVN/NIN with selfie match, plus liveness |
+| Email | **Brevo** (HTTPS API) | Free 300 emails a day, and one verified sender is enough (no domain needed) |
+| Scheduling | In-process timer + **cron-job.org** | A free pinger wakes the sleeping API and runs payday and reconcile sweeps |
+| Security | argon2, JWT in httpOnly cookies, zod, helmet, rate limits | Standard, small and well understood |
+
+The full write-up, with alternatives considered and trade-offs, is in [`docs/TOOLS.md`](docs/TOOLS.md).
 
 ## What it does
 
@@ -65,7 +102,7 @@ Scheduler: a timer inside the API + an external pinger (cron-job.org) calling PO
 
 Free hosts sleep idle servers and poolers break queue locks, so there is no job queue. Every step (claiming transfers, payday sweeps, reconciling) is **safe to run any number of times from any instance**, because the database guards decide whether work happens.
 
-## Run it locally
+## Setup and run locally
 
 **Requirements:** Node 20+, a PostgreSQL database (a free [Neon](https://neon.tech) project works), and optionally the sandbox accounts below.
 
@@ -136,6 +173,10 @@ The frontend needs no variables in production: it calls `/api` and Netlify forwa
 ## Test accounts
 
 Reviewer logins (an employee and an admin) are provided in the **submission notes**, not in this public repository. You can also create your own employee account: sign-up codes are emailed through Brevo, so check the spam folder if one is slow. These are sandbox accounts with no real money or data.
+
+## Deployment
+
+The app runs entirely on free tiers: **Netlify** (web), **Render** (API), **Neon** (database), with **cron-job.org** waking the API and running scheduled jobs. The step-by-step guide, environment variables and troubleshooting are in [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md). The API sleeps when idle, so the first request after a long pause can take about a minute.
 
 ## Project layout
 

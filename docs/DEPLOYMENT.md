@@ -63,7 +63,7 @@ Allow about an hour the first time.
    | `DOJAH_BASE_URL` | `https://sandbox.dojah.io` |
    | `ALLOW_SIMULATION` | `true` (keeps "Simulate salary" for demos) |
 
-4. Deploy. When it is live, open `https://YOUR-BACKEND.onrender.com/health`. It should return `{"ok":true}`.
+4. Deploy. When it is live, open `https://paysplit-smwv.onrender.com/health`. It should return `{"ok":true}`.
    The first deploy creates the tables. You can switch `RUN_MIGRATIONS` off afterwards, or leave it on (the schema is safe to re-run).
 
 ## 6. Paystack webhook
@@ -71,7 +71,7 @@ Allow about an hour the first time.
 In Paystack (test mode) → Settings → API Keys & Webhooks, set the **Test Webhook URL** to:
 
 ```
-https://YOUR-BACKEND.onrender.com/api/webhooks/paystack
+https://paysplit-smwv.onrender.com/api/webhooks/paystack
 ```
 
 Use the Render URL directly. The signature is checked against the exact request body.
@@ -80,7 +80,7 @@ Use the Render URL directly. The signature is checked against the exact request 
 
 1. Edit `frontend/public/_redirects` and replace the placeholder with your Render URL. Keep the SPA fallback last:
    ```
-   /api/*  https://YOUR-BACKEND.onrender.com/api/:splat  200
+   /api/*  https://paysplit-smwv.onrender.com/api/:splat  200
    /*      /index.html                                   200
    ```
 2. **Add new site → Import from Git.** Settings (or let `netlify.toml` provide them):
@@ -94,7 +94,7 @@ Use the Render URL directly. The signature is checked against the exact request 
 
 Render's free service sleeps after about 15 minutes idle. Use **cron-job.org** (free):
 
-- URL: `https://YOUR-BACKEND.onrender.com/api/internal/tick`
+- URL: `https://paysplit-smwv.onrender.com/api/internal/tick`
 - Method: `POST`
 - Header: `x-cron-secret: <your CRON_SECRET>`
 - Schedule: every minute
