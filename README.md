@@ -122,6 +122,7 @@ The frontend needs no variables in production: it calls `/api` and Netlify forwa
 
 - **Dojah sandbox:** use the documented test values, not real ones. NIN `70123456789`, BVN `22222222222`. Any number of test accounts can use them, and use a clear photo of a face for the selfie.
 - **Paystack recipient (test):** Zenith Bank (`057`), account `1000000001`.
+- **Sandbox limit:** Paystack test mode allows only 3 live bank-name checks per day for the whole account. PaySplit reuses names it already knows, and once the daily limit is hit it shows a clearly labelled `Sandbox account ••••1234` name so the rest of the flow still works. With live keys this fallback never applies.
 - Without Dojah or Paystack set up, the seed script covers most flows.
 
 ## Using the app (a quick tour)

@@ -1,3 +1,4 @@
+import { query } from '../config/db.js';
 import { HttpError } from '../utils/http.js';
 
 const BASE = process.env.PAYSTACK_BASE_URL || 'https://api.paystack.co';
@@ -44,6 +45,12 @@ async function paystack(method, path, { query, body } = {}) {
   if (!res.ok || data?.status === false) {
     const status = res.status;
     console.error(`[paystack] ${method} ${path} -> ${status}: ${data?.message}`);
+    // Paystack test mode only allows 3 live bank-name checks per day. Not a glitch, so say what it is (and don't retry).
+    if (status === 429 && /daily limit/i.test(data?.message || '')) {
+      const e = new HttpError(429, 'Paystack’s daily limit for sandbox bank-name checks has been reached. Please try again tomorrow.');
+      e.dailyLimit = true;
+      throw e;
+    }
     if (status >= 500 || status === 429) {
       const e = new HttpError(502, 'Payment provider error. Please try again shortly.');
       e.indeterminate = true;
@@ -93,6 +100,16 @@ export async function findBank(code) {
 
 /** Returns the account holder's name, or throws a 422 the UI can show. */
 export async function resolveAccount(accountNumber, bankCode) {
+  // A name we already know for this exact account (saved earlier) is reused without calling Paystack.
+  // Test mode allows only 3 live bank-name checks a day, so this keeps repeat tries and demos from using them up.
+  const known = await query(
+    `SELECT account_name FROM beneficiaries
+      WHERE account_number = $1 AND bank_code = $2 AND archived_at IS NULL
+      ORDER BY created_at DESC LIMIT 1`,
+    [accountNumber, bankCode]
+  );
+  if (known.rows[0]?.account_name) return known.rows[0].account_name;
+
   try {
     const data = await paystack('GET', '/bank/resolve', {
       query: { account_number: accountNumber, bank_code: bankCode },
@@ -103,6 +120,9 @@ export async function resolveAccount(accountNumber, bankCode) {
     if (err instanceof HttpError && err.status === 422) {
       throw new HttpError(422, 'Could not verify this account. Check the number and bank.');
     }
+    // Sandbox only: once Paystack's daily test limit is used up, carry on with a clearly labelled placeholder name
+    // so the rest of the flow (recipients, rules, splits) can still be tried. Never happens with live keys.
+    if (err.dailyLimit && isTestMode()) return `Sandbox account ••••${String(accountNumber).slice(-4)}`;
     throw err;
   }
 }
